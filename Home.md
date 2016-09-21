@@ -3,5 +3,6 @@ The Visual Budget wiki contains the documentation, technical specifications, and
 ## Documentation
 
 ## Specification
+[Dataset specification](/goinvo/visualbudget/wiki/Dataset-specification)
 
 ## Tutorials
