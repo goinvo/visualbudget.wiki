@@ -6,9 +6,8 @@ Each dataset is a two-dimensional table, i.e. a spreadsheet. Natively, VB2 deals
 
 During intake, the datasets are normalized (e.g. stripped of extra whitespace) and validated (e.g. having duplicate records flagged), with appropriate error messages or warnings and suggested corrective action.
 
-## Standard datasets
-
-The standard datasets are *revenues*, *expenses*, *funds*, and *debt & liabilities*.
+[//]: # (##Standard datasets)
+[//]: # (The standard datasets are *revenues*, *expenses*, *funds*, and *debt & liabilities*.)
 
 ## Spreadsheet structure
 
@@ -32,7 +31,6 @@ A period of time, titling a single column of budget data.
 A currency amount or other numerical value associated with a timepoint. Values may be integers or floats, but without commas.  
 *e.g. “12000” or “–19.2”*
 
-
 **Metadata**  
 Additional information about the line item. May be arbitrary.  
 *e.g. “Source of funds”, “Tooltip”, or “Tags”*
@@ -43,6 +41,14 @@ Field names (column titles) must be unique within a dataset. In a given dataset,
 
 The ordering of columns does not matter, and the ordering of rows only matters in the context of level inference, as explained in the next section.
 
+## Metadata fields
+
+### Recommended fields
+
+| Field name | Purpose |
+| ---------- | ------- |
+| TOOLTIP    | To specify the string that will appear as a tooltip in visualizations |
+
 ## Other datasets
 
 Nonfinancial datasets may also be uploaded and used in visualizations. One common nonstandard dataset used is demographics, with population data and other statistics.
