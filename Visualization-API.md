@@ -25,3 +25,30 @@ The keyword for Visual Budget graphs is `visualbudget`. To be well-formed, this 
 | --------- | ----------- |
 | vis       | Defines the type of visualization to be generated. Possible values are *linegraph*, *bargraph*, *treemap*, *stackedarea*, *piechart*. |
 | data      | Describes the data with which to populate the graph. Hierarchical categories are accessed with colons — `DATASET:LEVEL1:LEVEL2:…`, with each of the LEVELs being optional. Examples are provided below. |
+
+## Examples
+
+#### 1. Treemap
+        [visualbudget viz=treemap data=expenses time=2015]
+Produces a treemap of expenses in 2015. (Note that "expenses" is the name of the dataset as defined in the plugin dashboard.)
+
+
+#### 2. Bad request
+        [visualbudget viz=treemap data=expenses,revenues time=2015]
+Throws an error since a treemap can only visualize one dataset.
+
+#### 3. Line graph
+        [visualbudget viz=linegraph data=expenses,revenues,funds]
+Produces a line graph with three lines (expenses, revenues, and funds) during the default time range.
+
+#### 4. Line graph of ratio
+        [visualbudget viz=linegraph data=revenues:taxes/revenues time=2002-2012]
+Produces a line graph of the ratio of taxes to total revenue during the period 2002–2012.
+
+#### 5. Stacked area graph
+        [visualbudget viz=stackedarea data=funds]
+Produces a stacked area graph of funds during the default time range.
+
+#### 6. Double bar graph
+        [visualbudget viz=bargraph data=expenses,revenues]
+Produces a double bar graph comparing the breakdown of expenses and revenues.
