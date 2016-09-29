@@ -32,7 +32,7 @@ The keyword for Visual Budget graphs is `visualbudget`. To be well-formed, this 
 ## Examples
 
 #### 1. Treemap
-        [visualbudget vis=treemap data=expenses time=2015]
+    [visualbudget vis=treemap data=expenses time=2015]
 Produces a treemap of expenses in 2015. (Note that "expenses" is the name of the dataset as defined in the plugin dashboard.)
 
 
