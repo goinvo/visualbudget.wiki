@@ -25,8 +25,8 @@ The keyword for Visual Budget graphs is `visualbudget`. To be well-formed, this 
 | --------- | ----------- |
 | vis (required)      | Defines the type of visualization to be generated. Possible values are *linegraph*, *bargraph*, *treemap*, *stackedarea*, *piechart*. |
 | data (required)     | Describes the data with which to populate the graph. Hierarchical categories are accessed with colons — `DATASET:LEVEL1:LEVEL2:…`, with each of the LEVELs being optional. Examples are provided below. |
-| time | A date or date range. |
-| format | The way to format the data. For example, money may be formatted as `$%i`, whereas a percentage may call for `%i\%`. |
+| time | A date or date range. A single date is required for visualizations that don't span time (e.g. a treemap), whereas a range is required for visualizations that illustrate a variable over time (e.g. a line graph). By default, the full time range of the data is used for visualizations like line graphs, and the last year available is used for visualizations like treemaps. |
+| format | The way to format the data. For example, a percentage may be formatted as for `%i\%`. The default value is `$%i`, for money in USD. |
 | filters | A comma-separated list of filters. |
 
 ## Examples
