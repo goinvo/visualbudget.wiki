@@ -1,17 +1,16 @@
-Visual Budget 2.0 (VB2) is a tool for visualizing budget data. In order to be properly parsed and displayed by VB2, the data must conform to this specification.
+Visual Budget 2.0 (VB2) is a tool for visualizing budget data. Data must conform to this specification in order to be properly parsed and displayed by VB2.
 
 ## File format
 
-Each dataset is a two-dimensional table, i.e. a spreadsheet. Natively, VB2 deals with spreadsheets serialized in JavaScript Object Notation (JSON) as described below; however, VB2 will include tools for automatic validation and conversion of CSV, XLS(X), and XML (as exported, for example, by Microsoft Excel) to JSON. VB2 will also accept JSON in the format used by Visual Budget 1.0.
+Each dataset is a two-dimensional table, i.e. a spreadsheet. Natively, VB2 deals with spreadsheets serialized in JavaScript Object Notation (JSON) as described below; however, VB2 includes tools for automatic validation and conversion of comma-separated values (CSV) files to JSON. VB2 also accepts JSON in the format used by Visual Budget 1.0.
 
-During intake, the datasets are normalized (e.g. stripped of extra whitespace) and validated (e.g. having duplicate records flagged), with appropriate error messages or warnings and suggested corrective action.
+During intake, the datasets are normalized (e.g. stripped of empty rows and columns) and validated (e.g. coerced to numbers in columns which should have numbers). If anything goes wrong, appropriate error messages and warnings are displayed with suggested corrective action.
 
-[//]: # (##Standard datasets)
-[//]: # (The standard datasets are *revenues*, *expenses*, *funds*, and *debt & liabilities*.)
+[//]: # (this is a comment, fyi)
 
 ## Spreadsheet structure
 
-A standard dataset conforms to the following structure. The terminology is explained below. For examples of standard datasets, see the reference implementation.
+A standard dataset conforms to the following structure. The terminology is explained below. For examples of standard datasets, see the folder of test datasets.
 
 | LEVEL1 | LEVEL2 |  …  | LEVEL\<N\> | \<TIMEPOINT\> |  …  | \<TIMEPOINT\> | \<METADATA\> |  …  | \<METADATA\> |
 |:------:|:------:|:---:|:----------:|:-------------:|:---:|:-------------:|:------------:|:---:|:------------:|
@@ -19,17 +18,11 @@ A standard dataset conforms to the following structure. The terminology is expla
 | \<level\> | \<level\> | … | \<level\> | \<value\> | … | \<value\> | \<string\> | … | \<string\> |
 | … | … | … | … | … | … | … | … | … | … |
 
-**Level**  
-The hierarchical identification of a line item, written as a string.  
-*e.g. “Schools”, “Utilities”, or “Electricity”*
+### Terminology
 
 **Timepoint**  
 A period of time, titling a single column of budget data.  
 *e.g. “2016” or “Q3 2016”*
-
-**Value**  
-A currency amount or other numerical value associated with a timepoint. Values may be integers or floats, but without commas.  
-*e.g. “12000” or “–19.2”*
 
 **Metadata**  
 Additional information about the line item. May be arbitrary.  
@@ -40,7 +33,16 @@ At minimum, a standard dataset contains one level column and one timepoint colum
 Field names (column titles) must be unique within a dataset. In a given dataset, all the intervals between timepoints must be the same. Calculated data can be derived only from datasets with the same time intervals.
 
 The ordering of columns does not matter, and the ordering of rows only matters in the context of level inference, as explained in the next section.
-
+
+**Level**  
+The hierarchical identification of a line item, written as a string.  
+*e.g. “Schools”, “Utilities”, or “Electricity”*
+
+**Value**  
+A currency amount or other numerical value associated with a timepoint. Values may be integers or floats, but without commas.  
+*e.g. “12000” or “-19.2”*
+
+
 ## Metadata fields
 
 ### Recommended fields
